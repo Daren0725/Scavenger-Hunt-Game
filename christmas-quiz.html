@@ -69,38 +69,12 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
 .cat-card.fully-done{opacity:.3;cursor:not-allowed;transform:none;border-color:rgba(255,255,255,.04)}
 .cc-icon{font-size:2.4rem;margin-bottom:8px;display:block;position:relative;z-index:1}
 .cc-name{font-size:.8rem;font-weight:700;color:#fff;position:relative;z-index:1;line-height:1.3;margin-bottom:10px}
-.cc-diffs{display:flex;justify-content:center;gap:5px;position:relative;z-index:1}
-.cd{font-size:.75rem;padding:3px 7px;border-radius:8px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.4);font-weight:600;transition:all .2s}
-.cd.avail-easy{border-color:rgba(56,161,105,.5);color:#68D391;background:rgba(56,161,105,.08)}
-.cd.avail-med{border-color:rgba(237,137,54,.5);color:#F6AD55;background:rgba(237,137,54,.08)}
-.cd.avail-hard{border-color:rgba(229,62,62,.5);color:#FC8181;background:rgba(229,62,62,.08)}
-.cd.used{text-decoration:line-through;opacity:.3;border-color:transparent}
 .board-actions{margin-top:14px;width:100%;max-width:960px;display:flex;justify-content:flex-end}
-
-/* ── DIFF MODAL ── */
-.diff-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);z-index:200;align-items:center;justify-content:center}
-.diff-bg.show{display:flex;animation:fadeIn .2s ease both}
-.diff-modal{background:rgba(10,20,38,.97);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px 28px;max-width:500px;width:92%;text-align:center;animation:popIn .3s cubic-bezier(.34,1.4,.64,1) both}
-.dm-label{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:6px}
-.dm-catname{font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:4px}
-.dm-sub{font-size:.8rem;color:rgba(255,255,255,.3);margin-bottom:24px}
-.dm-cards{display:flex;gap:10px;margin-bottom:20px}
-.dm-card{flex:1;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:18px;padding:18px 10px;cursor:pointer;transition:all .22s cubic-bezier(.34,1.2,.64,1);text-align:center;position:relative}
-.dm-card:hover:not(.dm-used){border-color:var(--tp);transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px rgba(0,0,0,.4),0 0 22px var(--tg)}
-.dm-card.dm-used{opacity:.35;cursor:not-allowed}
-.dm-card.dm-used::after{content:'Done ✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.72rem;color:rgba(255,255,255,.5);font-weight:700;background:rgba(0,0,0,.7);padding:4px 10px;border-radius:8px}
-.dm-dicon{font-size:1.8rem;margin-bottom:6px}
-.dm-dname{font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:6px}
-.dm-hint{font-size:.68rem;color:rgba(255,255,255,.3);line-height:1.4}
 
 /* ── QUESTION ── */
 .q-wrap{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .q-topbar{display:flex;justify-content:space-between;align-items:center;width:100%}
 .q-cat-label{font-size:.78rem;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:6px}
-.q-diff-badge{font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:20px;border:1px solid;text-transform:uppercase;letter-spacing:.8px}
-.qdiff-easy{border-color:#38A169;color:#68D391;background:rgba(56,161,105,.1)}
-.qdiff-medium{border-color:#DD6B20;color:#F6AD55;background:rgba(221,107,32,.1)}
-.qdiff-hard{border-color:#E53E3E;color:#FC8181;background:rgba(229,62,62,.1)}
 .qcard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:28px 32px;width:100%;text-align:center}
 .qcard-cat{font-size:.75rem;color:rgba(255,255,255,.3);margin-bottom:9px}
 .qcard-text{font-size:1.4rem;font-weight:600;line-height:1.45;color:#fff}
@@ -163,7 +137,7 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
 
 @media(max-width:650px){
   .cat-grid{grid-template-columns:repeat(3,1fr)}
-  .dm-cards{flex-direction:column}
+
   .photo-cards{grid-template-columns:1fr}
   .qcard-text{font-size:1.1rem}
   .land-team{font-size:2.2rem}
@@ -186,32 +160,6 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
   </div>
 </div>
 
-<!-- DIFF MODAL -->
-<div class="diff-bg" id="diff-bg">
-  <div class="diff-modal" id="diff-modal">
-    <div class="dm-label">Category</div>
-    <div class="dm-catname" id="dm-catname">🎵 Christmas Music</div>
-    <div class="dm-sub">Choose your difficulty — once picked, that level is locked</div>
-    <div class="dm-cards">
-      <div class="dm-card" id="dmc-easy" onclick="pickDiff('easy')">
-        <div class="dm-dicon">🌿</div>
-        <div class="dm-dname">Easy</div>
-        <div class="dm-hint">Safe choice</div>
-      </div>
-      <div class="dm-card" id="dmc-medium" onclick="pickDiff('medium')">
-        <div class="dm-dicon">🔥</div>
-        <div class="dm-dname">Medium</div>
-        <div class="dm-hint">Balanced risk</div>
-      </div>
-      <div class="dm-card" id="dmc-hard" onclick="pickDiff('hard')">
-        <div class="dm-dicon">💀</div>
-        <div class="dm-dname">Hard</div>
-        <div class="dm-hint">Max challenge</div>
-      </div>
-    </div>
-    <button class="btn btn-ghost" onclick="closeDiff()" style="font-size:.85rem;padding:10px 22px">← Back to categories</button>
-  </div>
-</div>
 
 <!-- s-select -->
 <div class="screen on" id="s-select">
@@ -336,67 +284,32 @@ const TEAMS = {
 };
 
 // ══ GAME DATA ═════════════════════════════════════════════════════════════════
+// One question per category — difficulty hidden from players (mix of easy/medium/hard)
 const CATS = [
-  {icon:'🎵',name:'Christmas Music',qs:[
-    {p:10,q:'Who sang "All I Want for Christmas Is You"?',o:['Céline Dion','Mariah Carey','Whitney Houston'],c:1},
-    {p:20,q:'Which famous singer recorded "White Christmas," the best-selling physical single of all time?',o:['Frank Sinatra','Bing Crosby','Nat King Cole'],c:1},
-    {p:30,q:'In "The Twelve Days of Christmas," what gift is given on the EIGHTH day?',o:['Eight Ladies Dancing','Eight Maids a-Milking','Eight Swans a-Swimming'],c:1}
-  ]},
-  {icon:'🎬',name:'Christmas Movies',qs:[
-    {p:10,q:'In which movie does 8-year-old Kevin McCallister get left home alone at Christmas?',o:['Christmas Vacation','Home Alone','The Santa Clause'],c:1},
-    {p:20,q:"What is the name of the Grinch's loyal dog?",o:['Buddy','Rex','Max'],c:2},
-    {p:30,q:"In 'It\\'s a Wonderful Life' (1946), what is the full name and rank of the angel who helps George Bailey?",o:['Bernard, Angel 1st Class','Gabriel, Guardian Angel','Clarence Odbody, Angel 2nd Class'],c:2}
-  ]},
-  {icon:'🎄',name:'Christmas Traditions',qs:[
-    {p:10,q:'What do people traditionally hang by the fireplace on Christmas Eve for Santa to fill?',o:['Mittens','Bags','Stockings'],c:2},
-    {p:20,q:'What plant is traditionally associated with kissing under it at Christmas?',o:['Holly','Mistletoe','Poinsettia'],c:1},
-    {p:30,q:'In which country did the tradition of decorating Christmas trees originate?',o:['Sweden','Germany','Austria'],c:1}
-  ]},
-  {icon:'🌍',name:'Christmas World',qs:[
-    {p:10,q:'In which country is it a popular tradition to eat KFC on Christmas Day?',o:['South Korea','China','Japan'],c:2},
-    {p:20,q:'What is the name of the Dutch gift-bringer who arrives on December 5th?',o:['Père Noël','Sinterklaas','Tomte'],c:1},
-    {p:30,q:'In which European country do children traditionally receive their main gifts on January 6th from the Three Kings?',o:['Italy','Spain','France'],c:1}
-  ]},
-  {icon:'🎅',name:'Santa & North Pole',qs:[
-    {p:10,q:'How many reindeer does Santa traditionally have in total — including Rudolph?',o:['8','9','12'],c:1},
-    {p:20,q:"In which poem (1823) were Santa's 8 original reindeer first named?",o:["A Christmas Carol","'Twas the Night Before Christmas","The Gift of the Magi"],c:1},
-    {p:30,q:'Which city in Finland is officially recognized as the hometown of Santa Claus?',o:['Helsinki','Tromsø, Norway','Rovaniemi'],c:2}
-  ]},
-  {icon:'⛷️',name:'Winter Sports',qs:[
-    {p:10,q:'How many players does each team have on the ice at one time in ice hockey (including the goaltender)?',o:['5','6','7'],c:1},
-    {p:20,q:'In which year did snowboarding become an official Winter Olympic sport?',o:['1994 — Lillehammer','1998 — Nagano','2002 — Salt Lake City'],c:1},
-    {p:30,q:'What two disciplines make up the biathlon?',o:['Downhill skiing + speed skating','Cross-country skiing + rifle shooting','Ice skating + shooting'],c:1}
-  ]},
-  {icon:'🦊',name:'Winter Animals',qs:[
-    {p:10,q:'Which large mammal is most famous for hibernating through winter?',o:['Wolf','Bear','Fox'],c:1},
-    {p:20,q:'What do Arctic foxes do in winter to blend into their surroundings?',o:['They burrow underground','Their fur changes from brown/grey to white','They stay completely still'],c:1},
-    {p:30,q:'How do Emperor Penguins survive Antarctic winter temperatures down to –60°C?',o:['They migrate north to warmer waters','They hibernate in ice caves','They huddle in thousands and continuously rotate positions to share warmth'],c:2}
-  ]},
-  {icon:'🍽️',name:'Christmas Food',qs:[
-    {p:10,q:'What festive drink is traditionally made with milk, eggs, and sometimes alcohol?',o:['Mulled Wine','Hot Cocoa','Eggnog'],c:2},
-    {p:20,q:'What is "Stollen"?',o:['A Swedish Christmas cookie','A traditional German Christmas bread with dried fruits and marzipan','A French chocolate log cake'],c:1},
-    {p:30,q:'What classic British Christmas dessert is made with dried fruits and brandy and traditionally set on fire before serving?',o:['Yule Log','Mince Pie','Christmas Pudding'],c:2}
-  ]},
-  {icon:'🌟',name:'Christmas Origins',qs:[
-    {p:10,q:"What colour is Santa's traditional suit?",o:['Blue','Red','Green'],c:1},
-    {p:20,q:"What is 'Advent' in the Christian tradition?",o:['The 4-week preparation period before Christmas','The night before Christmas (Christmas Eve)','The 12 days after Christmas Day'],c:0},
-    {p:30,q:'In which modern-day country was Saint Nicholas — the historical inspiration for Santa Claus — born?',o:['Greece','Turkey','Italy'],c:1}
-  ]},
-  {icon:'🎊',name:"New Year's",qs:[
-    {p:10,q:"In which city does the famous ball drop at Times Square take place on New Year's Eve?",o:['Chicago','New York City','Las Vegas'],c:1},
-    {p:20,q:"What do people traditionally eat in Spain at midnight on New Year's Eve — one per clock strike?",o:['12 olives','12 grapes','12 almonds'],c:1},
-    {p:30,q:"What is 'Hogmanay'?",o:['A Norwegian Christmas dessert','The Scottish New Year celebration','An Irish winter solstice festival'],c:1}
-  ]},
-  {icon:'❄️',name:'Winter Nature',qs:[
-    {p:10,q:'What shape do all snowflakes share?',o:['Octagonal (8 sides)','Hexagonal (6 sides)','Triangular (3 sides)'],c:1},
-    {p:20,q:'What natural phenomenon causes the Northern Lights (Aurora Borealis)?',o:['Solar particles colliding with Earth\'s atmosphere','Ice crystals reflecting moonlight','Underwater volcanic gases'],c:0},
-    {p:30,q:"Roughly what percentage of Earth's freshwater is stored in glaciers and ice caps?",o:['About 30%','About 69%','About 90%'],c:1}
-  ]},
-  {icon:'🎭',name:'Christmas Ads',qs:[
-    {p:10,q:"Which soft drink brand's 1930s Christmas campaign helped make the red-suited Santa globally iconic?",o:['Pepsi','Coca-Cola','Dr Pepper'],c:1},
-    {p:20,q:'Which British department store became famous for releasing a new emotional Christmas TV advert every year?',o:['Harrods','Marks & Spencer','John Lewis'],c:2},
-    {p:30,q:"In which year did Coca-Cola's iconic Santa Claus Christmas campaign first launch?",o:['1920','1931','1952'],c:1}
-  ]}
+  {icon:'🎵',name:'Christmas Music',
+   q:'Who sang "All I Want for Christmas Is You"?',o:['Céline Dion','Mariah Carey','Whitney Houston'],c:1},
+  {icon:'🎬',name:'Christmas Movies',
+   q:"What is the name of the Grinch's loyal dog?",o:['Buddy','Rex','Max'],c:2},
+  {icon:'🎄',name:'Christmas Traditions',
+   q:'What do people traditionally hang by the fireplace on Christmas Eve for Santa to fill?',o:['Mittens','Bags','Stockings'],c:2},
+  {icon:'🌍',name:'Christmas World',
+   q:'What is the name of the Dutch gift-bringer who arrives on December 5th?',o:['Père Noël','Sinterklaas','Tomte'],c:1},
+  {icon:'🎅',name:'Santa & North Pole',
+   q:'Which city in Finland is officially recognized as the hometown of Santa Claus?',o:['Helsinki','Tromsø, Norway','Rovaniemi'],c:2},
+  {icon:'⛷️',name:'Winter Sports',
+   q:'What two disciplines make up the biathlon?',o:['Downhill skiing + speed skating','Cross-country skiing + rifle shooting','Ice skating + shooting'],c:1},
+  {icon:'🦊',name:'Winter Animals',
+   q:'What do Arctic foxes do in winter to blend into their surroundings?',o:['They burrow underground','Their fur changes from brown/grey to white','They stay completely still'],c:1},
+  {icon:'🍽️',name:'Christmas Food',
+   q:'What festive drink is traditionally made with milk, eggs, and sometimes alcohol?',o:['Mulled Wine','Hot Cocoa','Eggnog'],c:2},
+  {icon:'🌟',name:'Christmas Origins',
+   q:'In which modern-day country was Saint Nicholas — the historical inspiration for Santa Claus — born?',o:['Greece','Turkey','Italy'],c:1},
+  {icon:'🎊',name:"New Year's",
+   q:"What do people in Spain traditionally eat at midnight on New Year's Eve — one per clock strike?",o:['12 olives','12 grapes','12 almonds'],c:1},
+  {icon:'❄️',name:'Winter Nature',
+   q:'What shape do all snowflakes share?',o:['Octagonal (8 sides)','Hexagonal (6 sides)','Triangular (3 sides)'],c:1},
+  {icon:'🎭',name:'Christmas Ads',
+   q:'Which British department store became famous for releasing a new emotional Christmas TV advert every year?',o:['Harrods','Marks & Spencer','John Lewis'],c:2}
 ];
 
 const MIN_CORRECT = 7;
@@ -404,13 +317,12 @@ const GAME_SECS   = 10 * 60; // 10 minutes
 
 // ══ STATE ════════════════════════════════════════════════════════════════════
 let G = {
-  team:      null,
-  correct:   0,
-  usedDiffs: {},  // key: `${catIdx}-${diffIdx}` → true
-  catIdx:    null,
-  diffIdx:   null,
-  timerInt:  null,
-  secsLeft:  GAME_SECS,
+  team:         null,
+  correct:      0,
+  done:         new Set(),  // catIdx values already answered
+  catIdx:       null,
+  timerInt:     null,
+  secsLeft:     GAME_SECS,
   timerStarted: false,
 };
 
@@ -516,49 +428,28 @@ function updateCounterDisplay(){
   document.getElementById('b-progress').style.width=pct+'%';
 }
 
-// ══ CATEGORY / DIFF MODAL ════════════════════════════════════════════════════
+// ══ CATEGORY ══════════════════════════════════════════════════════════════════
 function openCat(ci){
+  if(G.done.has(ci)) return;
   G.catIdx=ci;
-  const cat=CATS[ci];
-  document.querySelector('.diff-modal').style.animation='none';
-  document.querySelector('.diff-modal').offsetHeight;
-  document.querySelector('.diff-modal').style.animation='';
-  document.getElementById('dm-catname').textContent=cat.icon+' '+cat.name;
-  ['easy','medium','hard'].forEach((d,i)=>{
-    const card=document.getElementById('dmc-'+d);
-    if(G.usedDiffs[`${ci}-${i}`]){ card.classList.add('dm-used'); card.onclick=null; }
-    else { card.classList.remove('dm-used'); card.onclick=()=>pickDiff(d); }
-  });
-  document.getElementById('diff-bg').classList.add('show');
   startGlobalTimer();
-}
-function closeDiff(){ document.getElementById('diff-bg').classList.remove('show'); }
-function pickDiff(level){
-  closeDiff();
-  G.diffIdx={easy:0,medium:1,hard:2}[level];
-  G.usedDiffs[`${G.catIdx}-${G.diffIdx}`]=true;
-  loadQuestion(level);
+  loadQuestion();
   goTo('s-question');
 }
 
 // ══ QUESTION ══════════════════════════════════════════════════════════════════
-function loadQuestion(level){
+function loadQuestion(){
   const cat=CATS[G.catIdx];
-  const q=cat.qs[G.diffIdx];
   document.getElementById('q-cat-label').textContent=cat.icon+' '+cat.name;
-  const badge=document.getElementById('q-diff-badge');
-  const dConf={easy:{cls:'qdiff-easy',lbl:'🌿 Easy'},medium:{cls:'qdiff-medium',lbl:'🔥 Medium'},hard:{cls:'qdiff-hard',lbl:'💀 Hard'}};
-  badge.className='q-diff-badge '+dConf[level].cls;
-  badge.textContent=dConf[level].lbl;
   document.getElementById('qcard-cat').textContent=cat.icon+' '+cat.name;
-  document.getElementById('qcard-text').textContent=q.q;
-  document.getElementById('rob-q-text').textContent=q.q;
+  document.getElementById('qcard-text').textContent=cat.q;
+  document.getElementById('rob-q-text').textContent=cat.q;
   const og=document.getElementById('q-opts'); og.innerHTML='';
-  q.o.forEach((optTxt,i)=>{
+  cat.o.forEach((optTxt,i)=>{
     const btn=document.createElement('button');
     btn.className='opt'; btn.id='opt'+i;
     btn.innerHTML=`<span class="olabel">${['A','B','C'][i]}</span><span>${optTxt}</span>`;
-    btn.onclick=()=>doAnswer(i,q.c,q.o[q.c]);
+    btn.onclick=()=>doAnswer(i,cat.c,cat.o[cat.c]);
     og.appendChild(btn);
   });
 }
@@ -573,7 +464,9 @@ function doAnswer(idx,correct,correctText){
   const ok=idx===correct;
   document.getElementById('opt'+correct).classList.add('correct');
   if(!ok) document.getElementById('opt'+idx).classList.add('wrong');
-  if(ok){ G.correct++; updateCounterDisplay(); }
+  if(ok) G.correct++;
+  G.done.add(G.catIdx);
+  updateCounterDisplay();
   setTimeout(()=>showResult(ok,correctText),700);
 }
 function showResult(ok,correctText){
