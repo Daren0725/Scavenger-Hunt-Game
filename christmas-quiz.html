@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 CEX Holiday Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--tp:#E53E3E;--ts:#742A2A;--ta:#FC8181;--tg:rgba(229,62,62,.35)}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;background:#060D1A;color:#fff;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.025) 1px,transparent 0);background-size:28px 28px;pointer-events:none;z-index:0}
+.sf-wrap{position:fixed;top:0;left:0;width:100%;pointer-events:none;z-index:1}
+.sf{position:absolute;top:-30px;animation:fall linear infinite;user-select:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.screen{display:none;min-height:100vh;padding:24px 20px;position:relative;z-index:2;flex-direction:column;align-items:center;justify-content:center}
+.screen.on{display:flex}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:14px;border:none;font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s;letter-spacing:.3px}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}
+.btn-team{background:linear-gradient(135deg,var(--tp),var(--ts));color:#fff;box-shadow:0 4px 20px var(--tg)}
+.btn-team:hover{box-shadow:0 8px 30px var(--tg)}
+.btn-ghost{background:transparent;border:2px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7)}
+.btn-ghost:hover{border-color:var(--ta);color:var(--ta)}
+.btn-rob{background:rgba(100,180,255,.1);border:1px solid rgba(100,180,255,.3);color:#a0d4ff;padding:11px 20px}
+.btn-rob:hover{background:rgba(100,180,255,.18);border-color:rgba(100,180,255,.5)}
+@keyframes slideDown{from{transform:translateY(-22px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes slideUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 var(--tg),0 0 50px var(--tg)}50%{box-shadow:0 0 0 18px transparent,0 0 80px var(--tg)}}
+@keyframes btnPulse{0%,100%{box-shadow:0 4px 20px var(--tg)}50%{box-shadow:0 4px 40px var(--tg),0 0 60px var(--tg)}}
+@keyframes progressGrow{from{width:0}to{width:100%}}
+@keyframes confettiF{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* ── SELECT ── */
+.sel-title{font-size:2rem;font-weight:900;color:#FFD700;text-align:center;margin-bottom:6px;animation:slideDown .5s ease both}
+.sel-sub{color:rgba(255,255,255,.4);text-align:center;margin-bottom:28px;font-size:.9rem;animation:fadeIn .5s ease .2s both}
+.team-cards{display:flex;gap:16px;margin-bottom:28px;flex-wrap:wrap;justify-content:center;animation:slideUp .5s ease .3s both}
+.tc{width:150px;padding:22px 16px;border-radius:20px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);cursor:pointer;text-align:center;transition:all .22s cubic-bezier(.34,1.1,.64,1)}
+.tc:hover{transform:translateY(-5px)}
+.tc-icon{font-size:2.4rem;margin-bottom:8px}.tc-name{font-size:.9rem;font-weight:700}
+.tc.red-t.sel{border-color:#E53E3E;background:rgba(229,62,62,.12);box-shadow:0 0 24px rgba(229,62,62,.3);transform:translateY(-5px)}
+.tc.grn-t.sel{border-color:#38A169;background:rgba(56,161,105,.12);box-shadow:0 0 24px rgba(56,161,105,.3);transform:translateY(-5px)}
+.tc.blu-t.sel{border-color:#3182CE;background:rgba(49,130,206,.12);box-shadow:0 0 24px rgba(49,130,206,.3);transform:translateY(-5px)}
+
+/* ── LANDING ── */
+.land-event{font-size:.7rem;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,.3);text-align:center;margin-bottom:24px;animation:slideDown .5s ease .1s both}
+.land-badge{width:128px;height:128px;border-radius:50%;background:linear-gradient(135deg,var(--tp),var(--ts));display:flex;align-items:center;justify-content:center;font-size:3.4rem;margin-bottom:22px;animation:popIn .6s cubic-bezier(.34,1.56,.64,1) .3s both,ringPulse 2.5s ease .9s infinite}
+.land-team{font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--ta),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;line-height:1;margin-bottom:14px;animation:slideUp .6s ease .5s both}
+.land-mission{font-size:.93rem;color:rgba(255,255,255,.45);text-align:center;line-height:1.65;max-width:380px;margin-bottom:32px;animation:slideUp .6s ease .7s both}
+.land-btn{padding:17px 48px;font-size:1.05rem;border-radius:16px;animation:slideUp .6s ease .9s both,btnPulse 2.5s ease 1.5s infinite}
+.land-stats{font-size:.72rem;color:rgba(255,255,255,.22);text-align:center;animation:fadeIn .5s ease 1.1s both;line-height:2;margin-top:18px}
+
+/* ── BOARD ── */
+.board-topbar{width:100%;max-width:960px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:16px}
+.b-team-pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:6px 16px;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:6px}
+.b-counter{text-align:center;flex:1}
+.b-counter-num{font-size:1.5rem;font-weight:900;color:#FFD700;line-height:1}
+.b-counter-label{font-size:.68rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1px}
+.b-timer{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:6px 16px;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:6px}
+.b-timer.urgent{border-color:rgba(244,67,54,.5);color:#f44336;background:rgba(244,67,54,.08)}
+.progress-track{width:100%;max-width:960px;height:5px;background:rgba(255,255,255,.07);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--tp),var(--ta));border-radius:3px;transition:width .4s ease}
+.b-hint{font-size:.72rem;color:rgba(255,255,255,.22);text-align:center;margin-bottom:14px;width:100%;max-width:960px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:960px}
+.cat-card{background:rgba(255,255,255,.045);border:2px solid rgba(255,255,255,.08);border-radius:20px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .22s cubic-bezier(.34,1.1,.64,1);position:relative}
+.cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--tp),transparent);opacity:0;transition:opacity .2s;border-radius:18px}
+.cat-card:hover:not(.fully-done){border-color:var(--tp);transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.35),0 0 24px var(--tg)}
+.cat-card:hover:not(.fully-done)::before{opacity:.08}
+.cat-card.fully-done{opacity:.3;cursor:not-allowed;transform:none;border-color:rgba(255,255,255,.04)}
+.cc-icon{font-size:2.4rem;margin-bottom:8px;display:block;position:relative;z-index:1}
+.cc-name{font-size:.8rem;font-weight:700;color:#fff;position:relative;z-index:1;line-height:1.3;margin-bottom:10px}
+.cc-diffs{display:flex;justify-content:center;gap:5px;position:relative;z-index:1}
+.cd{font-size:.75rem;padding:3px 7px;border-radius:8px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.4);font-weight:600;transition:all .2s}
+.cd.avail-easy{border-color:rgba(56,161,105,.5);color:#68D391;background:rgba(56,161,105,.08)}
+.cd.avail-med{border-color:rgba(237,137,54,.5);color:#F6AD55;background:rgba(237,137,54,.08)}
+.cd.avail-hard{border-color:rgba(229,62,62,.5);color:#FC8181;background:rgba(229,62,62,.08)}
+.cd.used{text-decoration:line-through;opacity:.3;border-color:transparent}
+.board-actions{margin-top:14px;width:100%;max-width:960px;display:flex;justify-content:flex-end}
+
+/* ── DIFF MODAL ── */
+.diff-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);z-index:200;align-items:center;justify-content:center}
+.diff-bg.show{display:flex;animation:fadeIn .2s ease both}
+.diff-modal{background:rgba(10,20,38,.97);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px 28px;max-width:500px;width:92%;text-align:center;animation:popIn .3s cubic-bezier(.34,1.4,.64,1) both}
+.dm-label{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:6px}
+.dm-catname{font-size:1.5rem;font-weight:900;color:#fff;margin-bottom:4px}
+.dm-sub{font-size:.8rem;color:rgba(255,255,255,.3);margin-bottom:24px}
+.dm-cards{display:flex;gap:10px;margin-bottom:20px}
+.dm-card{flex:1;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:18px;padding:18px 10px;cursor:pointer;transition:all .22s cubic-bezier(.34,1.2,.64,1);text-align:center;position:relative}
+.dm-card:hover:not(.dm-used){border-color:var(--tp);transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px rgba(0,0,0,.4),0 0 22px var(--tg)}
+.dm-card.dm-used{opacity:.35;cursor:not-allowed}
+.dm-card.dm-used::after{content:'Done ✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.72rem;color:rgba(255,255,255,.5);font-weight:700;background:rgba(0,0,0,.7);padding:4px 10px;border-radius:8px}
+.dm-dicon{font-size:1.8rem;margin-bottom:6px}
+.dm-dname{font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:6px}
+.dm-hint{font-size:.68rem;color:rgba(255,255,255,.3);line-height:1.4}
+
+/* ── QUESTION ── */
+.q-wrap{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.q-topbar{display:flex;justify-content:space-between;align-items:center;width:100%}
+.q-cat-label{font-size:.78rem;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:6px}
+.q-diff-badge{font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:20px;border:1px solid;text-transform:uppercase;letter-spacing:.8px}
+.qdiff-easy{border-color:#38A169;color:#68D391;background:rgba(56,161,105,.1)}
+.qdiff-medium{border-color:#DD6B20;color:#F6AD55;background:rgba(221,107,32,.1)}
+.qdiff-hard{border-color:#E53E3E;color:#FC8181;background:rgba(229,62,62,.1)}
+.qcard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:28px 32px;width:100%;text-align:center}
+.qcard-cat{font-size:.75rem;color:rgba(255,255,255,.3);margin-bottom:9px}
+.qcard-text{font-size:1.4rem;font-weight:600;line-height:1.45;color:#fff}
+.opts{display:flex;flex-direction:column;gap:10px;width:100%}
+.opt{padding:15px 20px;border-radius:16px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:left;display:flex;align-items:center;gap:12px;line-height:1.3}
+.opt:hover:not(:disabled){border-color:var(--tp);background:rgba(255,255,255,.08);transform:translateX(4px);box-shadow:0 0 18px var(--tg)}
+.opt:disabled{cursor:not-allowed}
+.opt.correct{border-color:#4CAF50!important;background:rgba(76,175,80,.18)!important}
+.opt.wrong{border-color:#f44336!important;background:rgba(244,67,54,.14)!important;opacity:.6}
+.olabel{background:rgba(255,255,255,.12);border-radius:7px;padding:3px 9px;font-weight:900;font-size:.85rem;min-width:28px;text-align:center;flex-shrink:0}
+.q-rob-row{width:100%;display:flex;justify-content:center;margin-top:2px}
+
+/* ASK ROB OVERLAY */
+.rob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);z-index:300;align-items:center;justify-content:center}
+.rob-overlay.show{display:flex;animation:fadeIn .25s ease both}
+.rob-box{background:rgba(10,25,50,.97);border:1px solid rgba(100,180,255,.3);border-radius:28px;padding:36px 32px;max-width:520px;width:92%;text-align:center;animation:popIn .3s cubic-bezier(.34,1.3,.64,1) both}
+.rob-icon{font-size:3rem;margin-bottom:12px}
+.rob-title{font-size:1.3rem;font-weight:900;color:#a0d4ff;margin-bottom:8px}
+.rob-instruction{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.65;margin-bottom:10px}
+.rob-question{background:rgba(100,180,255,.07);border:1px solid rgba(100,180,255,.2);border-radius:14px;padding:14px 18px;font-size:.92rem;color:#fff;line-height:1.5;margin-bottom:22px;font-style:italic}
+.rob-note{font-size:.75rem;color:rgba(255,255,255,.25);margin-bottom:20px}
+
+/* RESULT */
+.res-wrap{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:520px}
+.res-icon{font-size:5rem}
+.res-title{font-size:1.9rem;font-weight:900}
+.res-title.ok{color:#4CAF50}.res-title.fail{color:#f44336}
+.res-answer{background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.3);border-radius:12px;padding:11px 18px;font-size:.85rem;color:#a0d8a0;width:100%;text-align:center}
+.res-counter{font-size:1.1rem;font-weight:700;color:#FFD700;margin:4px 0}
+.res-dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.rdot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .3s}
+.rdot.filled{background:#4CAF50}
+
+/* PHOTO GATE */
+.photo-wrap{width:100%;max-width:800px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.photo-title{font-size:2rem;font-weight:900;color:#FFD700;text-align:center;animation:slideDown .5s ease both}
+.photo-sub{font-size:.9rem;color:rgba(255,255,255,.45);text-align:center;animation:fadeIn .5s ease .2s both}
+.photo-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;animation:slideUp .5s ease .3s both}
+.photo-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:24px 20px;text-align:center}
+.photo-card-icon{font-size:2.4rem;margin-bottom:10px}
+.photo-card-title{font-size:.85rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.5);margin-bottom:12px}
+.photo-card-desc{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:14px}
+.photo-card-action{font-size:.82rem;color:var(--ta);font-weight:700}
+.qr-img{width:160px;height:160px;border-radius:12px;border:2px solid rgba(255,255,255,.15);object-fit:cover;margin:0 auto;display:block;background:rgba(255,255,255,.9)}
+.qr-placeholder{width:160px;height:160px;border-radius:12px;border:2px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;background:rgba(255,255,255,.03)}
+.photo-confirm-row{margin-top:4px;animation:slideUp .5s ease .5s both}
+
+/* FINAL */
+.final-wrap{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:520px}
+.final-title{font-size:2.4rem;font-weight:900;color:#FFD700;animation:slideDown .5s ease both}
+.final-sub{font-size:.9rem;color:rgba(255,255,255,.4);animation:fadeIn .5s ease .2s both}
+.code-box{background:linear-gradient(135deg,rgba(196,30,58,.18),rgba(139,0,0,.1));border:2px solid rgba(196,30,58,.5);border-radius:22px;padding:28px 44px;width:100%;animation:popIn .6s cubic-bezier(.34,1.3,.64,1) .3s both}
+.code-label{font-size:.7rem;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,.3);margin-bottom:8px}
+.code-val{font-size:3.8rem;font-weight:900;color:#FFD700;letter-spacing:8px;line-height:1}
+.code-note{font-size:.78rem;color:rgba(255,255,255,.3);margin-top:8px}
+.code-locked{background:rgba(255,255,255,.04);border:2px dashed rgba(255,255,255,.15);border-radius:22px;padding:28px 44px;width:100%;animation:popIn .5s ease .3s both}
+
+/* CONFETTI */
+.cf{position:fixed;width:10px;height:13px;border-radius:3px;pointer-events:none;z-index:9999;animation:confettiF 1.5s ease-in forwards}
+
+@media(max-width:650px){
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .dm-cards{flex-direction:column}
+  .photo-cards{grid-template-columns:1fr}
+  .qcard-text{font-size:1.1rem}
+  .land-team{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="sf-wrap" id="sf"></div>
+
+<!-- ASK ROB OVERLAY (global, over everything) -->
+<div class="rob-overlay" id="rob-overlay">
+  <div class="rob-box">
+    <div class="rob-icon">🤖</div>
+    <div class="rob-title">Ask Rob — Joule Work Desktop</div>
+    <div class="rob-instruction">Remote team: open <strong>Joule Work Desktop</strong> and ask Rob the question below. Share the answer with your on-site team!</div>
+    <div class="rob-question" id="rob-q-text"></div>
+    <div class="rob-note">The timer keeps running — discuss quickly!</div>
+    <button class="btn btn-team" onclick="closeRob()" style="min-width:200px">Got the answer ✓</button>
+  </div>
+</div>
+
+<!-- DIFF MODAL -->
+<div class="diff-bg" id="diff-bg">
+  <div class="diff-modal" id="diff-modal">
+    <div class="dm-label">Category</div>
+    <div class="dm-catname" id="dm-catname">🎵 Christmas Music</div>
+    <div class="dm-sub">Choose your difficulty — once picked, that level is locked</div>
+    <div class="dm-cards">
+      <div class="dm-card" id="dmc-easy" onclick="pickDiff('easy')">
+        <div class="dm-dicon">🌿</div>
+        <div class="dm-dname">Easy</div>
+        <div class="dm-hint">Safe choice</div>
+      </div>
+      <div class="dm-card" id="dmc-medium" onclick="pickDiff('medium')">
+        <div class="dm-dicon">🔥</div>
+        <div class="dm-dname">Medium</div>
+        <div class="dm-hint">Balanced risk</div>
+      </div>
+      <div class="dm-card" id="dmc-hard" onclick="pickDiff('hard')">
+        <div class="dm-dicon">💀</div>
+        <div class="dm-dname">Hard</div>
+        <div class="dm-hint">Max challenge</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost" onclick="closeDiff()" style="font-size:.85rem;padding:10px 22px">← Back to categories</button>
+  </div>
+</div>
+
+<!-- s-select -->
+<div class="screen on" id="s-select">
+  <div class="sel-title">🎄 CEX Holiday Quiz</div>
+  <div class="sel-sub">SAP Discovery Showroom · Select your team</div>
+  <div class="team-cards">
+    <div class="tc red-t" onclick="selectTeam('red',this)"><div class="tc-icon">🔴</div><div class="tc-name">Team Red</div></div>
+    <div class="tc grn-t" onclick="selectTeam('green',this)"><div class="tc-icon">🟢</div><div class="tc-name">Team Green</div></div>
+    <div class="tc blu-t" onclick="selectTeam('blue',this)"><div class="tc-icon">🔵</div><div class="tc-name">Team Blue</div></div>
+  </div>
+  <button class="btn btn-team" id="sel-start" onclick="goToLanding()" disabled style="opacity:.5;cursor:not-allowed;min-width:220px">Continue →</button>
+</div>
+
+<!-- s-land -->
+<div class="screen" id="s-land">
+  <div class="land-event">SAP Discovery Showroom · CEX Holiday Get Together 2024</div>
+  <div class="land-badge" id="land-badge">🔴</div>
+  <div class="land-team" id="land-team">TEAM RED</div>
+  <div class="land-mission">Rob's battery is draining. Help him recharge by answering questions correctly — before time runs out!</div>
+  <button class="btn btn-team land-btn" onclick="goTo('s-board')">⚡ Start Mission</button>
+  <div class="land-stats">12 categories · Answer 7 correctly to unlock your code · 10 minutes</div>
+</div>
+
+<!-- s-board -->
+<div class="screen" id="s-board">
+  <div class="board-topbar">
+    <div class="b-team-pill" id="b-team-pill">🔴 Team Red</div>
+    <div class="b-counter">
+      <div class="b-counter-num" id="b-counter">0 / 7</div>
+      <div class="b-counter-label">correct answers needed</div>
+    </div>
+    <div class="b-timer" id="b-timer">⏱ 10:00</div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="b-progress" style="width:0%"></div></div>
+  <div class="b-hint">Pick a category — choose your difficulty — answer correctly · 🌿 Easy  🔥 Medium  💀 Hard</div>
+  <div class="cat-grid" id="cat-grid"></div>
+  <div class="board-actions">
+    <button class="btn btn-ghost" style="font-size:.82rem;padding:10px 20px" onclick="endGame()">🏁 End &amp; See Result</button>
+  </div>
+</div>
+
+<!-- s-question -->
+<div class="screen" id="s-question">
+  <div class="q-wrap">
+    <div class="q-topbar">
+      <span class="q-cat-label" id="q-cat-label">Category</span>
+      <span class="q-diff-badge qdiff-easy" id="q-diff-badge">Easy</span>
+    </div>
+    <div class="qcard">
+      <div class="qcard-cat" id="qcard-cat"></div>
+      <div class="qcard-text" id="qcard-text">Question text here</div>
+    </div>
+    <div class="opts" id="q-opts"></div>
+    <div class="q-rob-row">
+      <button class="btn btn-rob" onclick="openRob()">🤖 Ask Rob — Joule Work Desktop</button>
+    </div>
+  </div>
+</div>
+
+<!-- s-result -->
+<div class="screen" id="s-result">
+  <div class="res-wrap">
+    <div class="res-icon" id="r-icon">🎉</div>
+    <div class="res-title ok" id="r-title">Correct!</div>
+    <div class="res-answer" id="r-answer" style="display:none"></div>
+    <div class="res-counter" id="r-counter">✓ 1 / 7 needed</div>
+    <div class="res-dots" id="r-dots"></div>
+    <button class="btn btn-team" style="min-width:240px;margin-top:10px" onclick="afterResult()" id="r-next-btn">Next category →</button>
+  </div>
+</div>
+
+<!-- s-photo -->
+<div class="screen" id="s-photo">
+  <div class="photo-wrap">
+    <div class="photo-title">🎉 Mission Accomplished!</div>
+    <div class="photo-sub">You answered 7 questions correctly. One last step before your code!</div>
+    <div class="photo-cards">
+      <div class="photo-card">
+        <div class="photo-card-icon">💻</div>
+        <div class="photo-card-title">Online Team</div>
+        <div class="photo-card-desc">Take a team selfie (screenshot of your video call) and <strong>upload it directly in the Teams chat</strong>.</div>
+        <div class="photo-card-action">📤 Upload in Teams chat</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-card-icon">🏢</div>
+        <div class="photo-card-title">On-Site Team</div>
+        <div class="photo-card-desc">Take a group selfie, then scan the QR code below to upload it to the event gallery.</div>
+        <!--
+          ★ REPLACE THIS BLOCK with your QR code once generated ★
+          Option A – local file:   <img src="qr-upload.png" class="qr-img"/>
+          Option B – base64 embed: <img src="data:image/png;base64,YOUR_BASE64" class="qr-img"/>
+        -->
+        <div class="qr-placeholder">
+          <div style="font-size:2.8rem;line-height:1">&#x1F4F7;</div>
+          <div style="font-size:.8rem;text-align:center;line-height:1.5;margin-top:8px;color:rgba(255,255,255,.35)">Your QR code<br>goes here</div>
+        </div>
+      </div>
+    </div>
+    <div class="photo-confirm-row">
+      <button class="btn btn-team" style="min-width:280px;padding:17px 32px;font-size:1rem" onclick="confirmPhoto()">📸 Photo uploaded — Show our code!</button>
+    </div>
+  </div>
+</div>
+
+<!-- s-final -->
+<div class="screen" id="s-final">
+  <div class="final-wrap">
+    <div class="final-title" id="f-title">🔋 Rob is charging!</div>
+    <div class="final-sub" id="f-sub">Your code fragment for the finale:</div>
+    <div id="f-code-container"></div>
+    <div style="color:rgba(255,255,255,.25);font-size:.78rem;text-align:center;max-width:380px;line-height:1.7;margin-top:6px">Write it down and bring it to <strong>room G3.04</strong> for the finale!</div>
+    <button class="btn btn-ghost" style="margin-top:16px;font-size:.85rem" onclick="goTo('s-land')">← Back to start</button>
+  </div>
+</div>
+
+<script>
+// ══ TEAM CONFIG ══════════════════════════════════════════════════════════════
+const TEAMS = {
+  red:   {name:'Team Red',  emoji:'🔴',tp:'#E53E3E',ts:'#742A2A',ta:'#FC8181',tg:'rgba(229,62,62,.35)',code:'FRAGMENT-R'},
+  green: {name:'Team Green',emoji:'🟢',tp:'#38A169',ts:'#1A4731',ta:'#68D391',tg:'rgba(56,161,105,.35)',code:'FRAGMENT-G'},
+  blue:  {name:'Team Blue', emoji:'🔵',tp:'#3182CE',ts:'#1A365D',ta:'#63B3ED',tg:'rgba(49,130,206,.35)',code:'FRAGMENT-B'},
+};
+
+// ══ GAME DATA ═════════════════════════════════════════════════════════════════
+const CATS = [
+  {icon:'🎵',name:'Christmas Music',qs:[
+    {p:10,q:'Who sang "All I Want for Christmas Is You"?',o:['Céline Dion','Mariah Carey','Whitney Houston'],c:1},
+    {p:20,q:'Which famous singer recorded "White Christmas," the best-selling physical single of all time?',o:['Frank Sinatra','Bing Crosby','Nat King Cole'],c:1},
+    {p:30,q:'In "The Twelve Days of Christmas," what gift is given on the EIGHTH day?',o:['Eight Ladies Dancing','Eight Maids a-Milking','Eight Swans a-Swimming'],c:1}
+  ]},
+  {icon:'🎬',name:'Christmas Movies',qs:[
+    {p:10,q:'In which movie does 8-year-old Kevin McCallister get left home alone at Christmas?',o:['Christmas Vacation','Home Alone','The Santa Clause'],c:1},
+    {p:20,q:"What is the name of the Grinch's loyal dog?",o:['Buddy','Rex','Max'],c:2},
+    {p:30,q:"In 'It\\'s a Wonderful Life' (1946), what is the full name and rank of the angel who helps George Bailey?",o:['Bernard, Angel 1st Class','Gabriel, Guardian Angel','Clarence Odbody, Angel 2nd Class'],c:2}
+  ]},
+  {icon:'🎄',name:'Christmas Traditions',qs:[
+    {p:10,q:'What do people traditionally hang by the fireplace on Christmas Eve for Santa to fill?',o:['Mittens','Bags','Stockings'],c:2},
+    {p:20,q:'What plant is traditionally associated with kissing under it at Christmas?',o:['Holly','Mistletoe','Poinsettia'],c:1},
+    {p:30,q:'In which country did the tradition of decorating Christmas trees originate?',o:['Sweden','Germany','Austria'],c:1}
+  ]},
+  {icon:'🌍',name:'Christmas World',qs:[
+    {p:10,q:'In which country is it a popular tradition to eat KFC on Christmas Day?',o:['South Korea','China','Japan'],c:2},
+    {p:20,q:'What is the name of the Dutch gift-bringer who arrives on December 5th?',o:['Père Noël','Sinterklaas','Tomte'],c:1},
+    {p:30,q:'In which European country do children traditionally receive their main gifts on January 6th from the Three Kings?',o:['Italy','Spain','France'],c:1}
+  ]},
+  {icon:'🎅',name:'Santa & North Pole',qs:[
+    {p:10,q:'How many reindeer does Santa traditionally have in total — including Rudolph?',o:['8','9','12'],c:1},
+    {p:20,q:"In which poem (1823) were Santa's 8 original reindeer first named?",o:["A Christmas Carol","'Twas the Night Before Christmas","The Gift of the Magi"],c:1},
+    {p:30,q:'Which city in Finland is officially recognized as the hometown of Santa Claus?',o:['Helsinki','Tromsø, Norway','Rovaniemi'],c:2}
+  ]},
+  {icon:'⛷️',name:'Winter Sports',qs:[
+    {p:10,q:'How many players does each team have on the ice at one time in ice hockey (including the goaltender)?',o:['5','6','7'],c:1},
+    {p:20,q:'In which year did snowboarding become an official Winter Olympic sport?',o:['1994 — Lillehammer','1998 — Nagano','2002 — Salt Lake City'],c:1},
+    {p:30,q:'What two disciplines make up the biathlon?',o:['Downhill skiing + speed skating','Cross-country skiing + rifle shooting','Ice skating + shooting'],c:1}
+  ]},
+  {icon:'🦊',name:'Winter Animals',qs:[
+    {p:10,q:'Which large mammal is most famous for hibernating through winter?',o:['Wolf','Bear','Fox'],c:1},
+    {p:20,q:'What do Arctic foxes do in winter to blend into their surroundings?',o:['They burrow underground','Their fur changes from brown/grey to white','They stay completely still'],c:1},
+    {p:30,q:'How do Emperor Penguins survive Antarctic winter temperatures down to –60°C?',o:['They migrate north to warmer waters','They hibernate in ice caves','They huddle in thousands and continuously rotate positions to share warmth'],c:2}
+  ]},
+  {icon:'🍽️',name:'Christmas Food',qs:[
+    {p:10,q:'What festive drink is traditionally made with milk, eggs, and sometimes alcohol?',o:['Mulled Wine','Hot Cocoa','Eggnog'],c:2},
+    {p:20,q:'What is "Stollen"?',o:['A Swedish Christmas cookie','A traditional German Christmas bread with dried fruits and marzipan','A French chocolate log cake'],c:1},
+    {p:30,q:'What classic British Christmas dessert is made with dried fruits and brandy and traditionally set on fire before serving?',o:['Yule Log','Mince Pie','Christmas Pudding'],c:2}
+  ]},
+  {icon:'🌟',name:'Christmas Origins',qs:[
+    {p:10,q:"What colour is Santa's traditional suit?",o:['Blue','Red','Green'],c:1},
+    {p:20,q:"What is 'Advent' in the Christian tradition?",o:['The 4-week preparation period before Christmas','The night before Christmas (Christmas Eve)','The 12 days after Christmas Day'],c:0},
+    {p:30,q:'In which modern-day country was Saint Nicholas — the historical inspiration for Santa Claus — born?',o:['Greece','Turkey','Italy'],c:1}
+  ]},
+  {icon:'🎊',name:"New Year's",qs:[
+    {p:10,q:"In which city does the famous ball drop at Times Square take place on New Year's Eve?",o:['Chicago','New York City','Las Vegas'],c:1},
+    {p:20,q:"What do people traditionally eat in Spain at midnight on New Year's Eve — one per clock strike?",o:['12 olives','12 grapes','12 almonds'],c:1},
+    {p:30,q:"What is 'Hogmanay'?",o:['A Norwegian Christmas dessert','The Scottish New Year celebration','An Irish winter solstice festival'],c:1}
+  ]},
+  {icon:'❄️',name:'Winter Nature',qs:[
+    {p:10,q:'What shape do all snowflakes share?',o:['Octagonal (8 sides)','Hexagonal (6 sides)','Triangular (3 sides)'],c:1},
+    {p:20,q:'What natural phenomenon causes the Northern Lights (Aurora Borealis)?',o:['Solar particles colliding with Earth\'s atmosphere','Ice crystals reflecting moonlight','Underwater volcanic gases'],c:0},
+    {p:30,q:"Roughly what percentage of Earth's freshwater is stored in glaciers and ice caps?",o:['About 30%','About 69%','About 90%'],c:1}
+  ]},
+  {icon:'🎭',name:'Christmas Ads',qs:[
+    {p:10,q:"Which soft drink brand's 1930s Christmas campaign helped make the red-suited Santa globally iconic?",o:['Pepsi','Coca-Cola','Dr Pepper'],c:1},
+    {p:20,q:'Which British department store became famous for releasing a new emotional Christmas TV advert every year?',o:['Harrods','Marks & Spencer','John Lewis'],c:2},
+    {p:30,q:"In which year did Coca-Cola's iconic Santa Claus Christmas campaign first launch?",o:['1920','1931','1952'],c:1}
+  ]}
+];
+
+const MIN_CORRECT = 7;
+const GAME_SECS   = 10 * 60; // 10 minutes
+
+// ══ STATE ════════════════════════════════════════════════════════════════════
+let G = {
+  team:      null,
+  correct:   0,
+  usedDiffs: {},  // key: `${catIdx}-${diffIdx}` → true
+  catIdx:    null,
+  diffIdx:   null,
+  timerInt:  null,
+  secsLeft:  GAME_SECS,
+  timerStarted: false,
+};
+
+// ══ PARTICLES ════════════════════════════════════════════════════════════════
+function spawnParticles(){
+  const w=document.getElementById('sf');
+  if(w.children.length>0) return;
+  ['❄','❅','❆','*','·'].forEach(sym=>{
+    for(let i=0;i<4;i++){
+      const el=document.createElement('div');
+      el.className='sf';el.textContent=sym;
+      el.style.cssText=`left:${Math.random()*100}vw;font-size:${.7+Math.random()*1}em;animation-duration:${7+Math.random()*11}s;animation-delay:${-Math.random()*18}s;opacity:${.2+Math.random()*.3};color:var(--ta)`;
+      w.appendChild(el);
+    }
+  });
+}
+
+// ══ SCREENS ══════════════════════════════════════════════════════════════════
+function goTo(id){
+  const cur=document.querySelector('.screen.on');
+  if(cur){
+    cur.style.opacity='0';cur.style.transform='scale(.98)';
+    setTimeout(()=>{cur.classList.remove('on');cur.style.opacity='';cur.style.transform='';_show(id);},260);
+  } else { _show(id); }
+}
+function _show(id){
+  const s=document.getElementById(id);
+  s.classList.add('on');
+  s.style.opacity='0';s.style.transform='scale(.98)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    s.style.transition='opacity .28s ease,transform .28s ease';
+    s.style.opacity='1';s.style.transform='scale(1)';
+    setTimeout(()=>{s.style.transition='';},320);
+  }));
+}
+
+// ══ TEAM SETUP ═══════════════════════════════════════════════════════════════
+function applyTheme(t){
+  const r=document.documentElement.style;
+  r.setProperty('--tp',t.tp);r.setProperty('--ts',t.ts);
+  r.setProperty('--ta',t.ta);r.setProperty('--tg',t.tg);
+}
+function selectTeam(key,el){
+  G.team=key;
+  document.querySelectorAll('.tc').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  const sb=document.getElementById('sel-start');
+  sb.disabled=false;sb.style.opacity='1';sb.style.cursor='pointer';
+  applyTheme(TEAMS[key]);
+}
+function goToLanding(){
+  if(!G.team) return;
+  const t=TEAMS[G.team];
+  document.getElementById('land-badge').textContent=t.emoji;
+  document.getElementById('land-team').textContent=t.name.toUpperCase();
+  document.getElementById('b-team-pill').textContent=t.emoji+' '+t.name;
+  G.correct=0;G.usedDiffs={};G.timerStarted=false;G.secsLeft=GAME_SECS;
+  buildBoard();goTo('s-land');
+}
+
+// ══ GLOBAL TIMER ══════════════════════════════════════════════════════════════
+function startGlobalTimer(){
+  if(G.timerStarted) return;
+  G.timerStarted=true;
+  G.timerInt=setInterval(()=>{
+    G.secsLeft--;
+    updateTimerDisplay();
+    if(G.secsLeft<=0){ clearInterval(G.timerInt); endGame(); }
+  },1000);
+}
+function updateTimerDisplay(){
+  const m=Math.floor(G.secsLeft/60), s=G.secsLeft%60;
+  const txt=`⏱ ${m}:${String(s).padStart(2,'0')}`;
+  const el=document.getElementById('b-timer');
+  el.textContent=txt;
+  el.classList.toggle('urgent',G.secsLeft<=60);
+}
+
+// ══ BOARD ═════════════════════════════════════════════════════════════════════
+function buildBoard(){
+  updateCounterDisplay();
+  updateTimerDisplay();
+  const grid=document.getElementById('cat-grid');
+  grid.innerHTML='';
+  CATS.forEach((cat,ci)=>{
+    const usedCount=[0,1,2].filter(di=>G.usedDiffs[`${ci}-${di}`]).length;
+    const fullyDone=usedCount===3;
+    const el=document.createElement('div');
+    el.className='cat-card'+(fullyDone?' fully-done':'');
+    const diffs=[
+      {cls:fullyDone||G.usedDiffs[`${ci}-0`]?'cd used':'cd avail-easy',lbl:'🌿 E'},
+      {cls:fullyDone||G.usedDiffs[`${ci}-1`]?'cd used':'cd avail-med', lbl:'🔥 M'},
+      {cls:fullyDone||G.usedDiffs[`${ci}-2`]?'cd used':'cd avail-hard',lbl:'💀 H'},
+    ];
+    el.innerHTML=`<span class="cc-icon">${cat.icon}</span><div class="cc-name">${cat.name}</div><div class="cc-diffs">${diffs.map(d=>`<span class="${d.cls}">${d.lbl}</span>`).join('')}</div>`;
+    if(!fullyDone) el.onclick=()=>openCat(ci);
+    grid.appendChild(el);
+  });
+}
+function updateCounterDisplay(){
+  document.getElementById('b-counter').textContent=`${G.correct} / ${MIN_CORRECT}`;
+  const pct=Math.min(100,G.correct/MIN_CORRECT*100);
+  document.getElementById('b-progress').style.width=pct+'%';
+}
+
+// ══ CATEGORY / DIFF MODAL ════════════════════════════════════════════════════
+function openCat(ci){
+  G.catIdx=ci;
+  const cat=CATS[ci];
+  document.querySelector('.diff-modal').style.animation='none';
+  document.querySelector('.diff-modal').offsetHeight;
+  document.querySelector('.diff-modal').style.animation='';
+  document.getElementById('dm-catname').textContent=cat.icon+' '+cat.name;
+  ['easy','medium','hard'].forEach((d,i)=>{
+    const card=document.getElementById('dmc-'+d);
+    if(G.usedDiffs[`${ci}-${i}`]){ card.classList.add('dm-used'); card.onclick=null; }
+    else { card.classList.remove('dm-used'); card.onclick=()=>pickDiff(d); }
+  });
+  document.getElementById('diff-bg').classList.add('show');
+  startGlobalTimer();
+}
+function closeDiff(){ document.getElementById('diff-bg').classList.remove('show'); }
+function pickDiff(level){
+  closeDiff();
+  G.diffIdx={easy:0,medium:1,hard:2}[level];
+  G.usedDiffs[`${G.catIdx}-${G.diffIdx}`]=true;
+  loadQuestion(level);
+  goTo('s-question');
+}
+
+// ══ QUESTION ══════════════════════════════════════════════════════════════════
+function loadQuestion(level){
+  const cat=CATS[G.catIdx];
+  const q=cat.qs[G.diffIdx];
+  document.getElementById('q-cat-label').textContent=cat.icon+' '+cat.name;
+  const badge=document.getElementById('q-diff-badge');
+  const dConf={easy:{cls:'qdiff-easy',lbl:'🌿 Easy'},medium:{cls:'qdiff-medium',lbl:'🔥 Medium'},hard:{cls:'qdiff-hard',lbl:'💀 Hard'}};
+  badge.className='q-diff-badge '+dConf[level].cls;
+  badge.textContent=dConf[level].lbl;
+  document.getElementById('qcard-cat').textContent=cat.icon+' '+cat.name;
+  document.getElementById('qcard-text').textContent=q.q;
+  document.getElementById('rob-q-text').textContent=q.q;
+  const og=document.getElementById('q-opts'); og.innerHTML='';
+  q.o.forEach((optTxt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'; btn.id='opt'+i;
+    btn.innerHTML=`<span class="olabel">${['A','B','C'][i]}</span><span>${optTxt}</span>`;
+    btn.onclick=()=>doAnswer(i,q.c,q.o[q.c]);
+    og.appendChild(btn);
+  });
+}
+
+// ══ ASK ROB ════════════════════════════════════════════════════════════════════
+function openRob(){ document.getElementById('rob-overlay').classList.add('show'); }
+function closeRob(){ document.getElementById('rob-overlay').classList.remove('show'); }
+
+// ══ ANSWER ════════════════════════════════════════════════════════════════════
+function doAnswer(idx,correct,correctText){
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const ok=idx===correct;
+  document.getElementById('opt'+correct).classList.add('correct');
+  if(!ok) document.getElementById('opt'+idx).classList.add('wrong');
+  if(ok){ G.correct++; updateCounterDisplay(); }
+  setTimeout(()=>showResult(ok,correctText),700);
+}
+function showResult(ok,correctText){
+  document.getElementById('r-icon').textContent=ok?'🎉':'❌';
+  const title=document.getElementById('r-title');
+  title.textContent=ok?'Correct!':'Wrong!';
+  title.className='res-title '+(ok?'ok':'fail');
+  const ans=document.getElementById('r-answer');
+  if(!ok){ ans.style.display='block'; ans.textContent='✅ Correct answer: '+correctText; }
+  else { ans.style.display='none'; }
+  document.getElementById('r-counter').textContent=`✓ ${G.correct} / ${MIN_CORRECT} needed`;
+  const dots=document.getElementById('r-dots'); dots.innerHTML='';
+  for(let i=0;i<MIN_CORRECT;i++){
+    const d=document.createElement('div');
+    d.className='rdot'+(i<G.correct?' filled':'');
+    dots.appendChild(d);
+  }
+  const nextBtn=document.getElementById('r-next-btn');
+  if(G.correct>=MIN_CORRECT){ nextBtn.textContent='📸 Next step — Take a photo!'; nextBtn.onclick=()=>goTo('s-photo'); confetti(); }
+  else { nextBtn.textContent='← Back to categories'; nextBtn.onclick=afterResult; }
+  goTo('s-result');
+}
+function afterResult(){ buildBoard(); goTo('s-board'); }
+
+// ══ PHOTO GATE ════════════════════════════════════════════════════════════════
+function confirmPhoto(){
+  clearInterval(G.timerInt);
+  showFinal();
+}
+
+// ══ FINAL / CODE REVEAL ══════════════════════════════════════════════════════
+function endGame(){
+  clearInterval(G.timerInt);
+  if(G.correct>=MIN_CORRECT){ goTo('s-photo'); }
+  else { showFinal(); }
+}
+function showFinal(){
+  const t=TEAMS[G.team||'red'];
+  const passed=G.correct>=MIN_CORRECT;
+  document.getElementById('f-title').textContent=passed?'🔋 Rob is charging!':'⚡ Time is up!';
+  document.getElementById('f-sub').textContent=passed?'Your code fragment for the finale:':'You reached '+G.correct+'/'+MIN_CORRECT+' — Rob needed more power.';
+  const cc=document.getElementById('f-code-container');
+  if(passed){
+    cc.innerHTML=`<div class="code-box"><div class="code-label">🔐 Code Fragment — ${t.name}</div><div class="code-val">${t.code}</div><div class="code-note">Enter this in the Joule Work Desktop skill to decode Rob's battery code</div></div>`;
+    bigConfetti();
+  } else {
+    cc.innerHTML=`<div class="code-locked"><div style="font-size:2.8rem;margin-bottom:8px">🔒</div><div style="color:rgba(255,255,255,.4);font-size:.88rem;line-height:1.7">Reach <strong>${MIN_CORRECT} correct answers</strong> to unlock the code fragment.<br>You got ${G.correct} — so close!</div></div>`;
+  }
+  goTo('s-final');
+}
+
+// ══ CONFETTI ═════════════════════════════════════════════════════════════════
+function confetti(){
+  ['#FFD700','#c41e3a','#4CAF50','#64b4ff','#fff','#FF9800'].forEach((col,i)=>{
+    setTimeout(()=>{for(let j=0;j<5;j++){const el=document.createElement('div');el.className='cf';el.style.cssText=`left:${10+Math.random()*80}vw;background:${col};animation-delay:${Math.random()*.3}s;animation-duration:${1.1+Math.random()*.6}s;transform:rotate(${Math.random()*360}deg)`;document.body.appendChild(el);setTimeout(()=>el.remove(),2200);}},i*70);
+  });
+}
+function bigConfetti(){ for(let i=0;i<5;i++) setTimeout(confetti,i*280); }
+
+// ══ INIT ══════════════════════════════════════════════════════════════════════
+(function init(){
+  spawnParticles();
+  const p=new URLSearchParams(window.location.search).get('team');
+  if(p&&TEAMS[p]){
+    G.team=p; applyTheme(TEAMS[p]);
+    document.getElementById('land-badge').textContent=TEAMS[p].emoji;
+    document.getElementById('land-team').textContent=TEAMS[p].name.toUpperCase();
+    document.getElementById('b-team-pill').textContent=TEAMS[p].emoji+' '+TEAMS[p].name;
+    buildBoard(); goTo('s-land');
+  }
+})();
+</script>
+</body>
+</html>
