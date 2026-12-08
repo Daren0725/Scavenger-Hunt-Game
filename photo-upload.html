@@ -38,6 +38,7 @@ h1 span{background:linear-gradient(135deg,var(--ta),#fff);-webkit-background-cli
 .code-val{font-size:3.5rem;font-weight:900;color:#FFD700;letter-spacing:8px;line-height:1}
 .code-note{font-size:.8rem;color:rgba(255,255,255,.35);margin-top:12px;line-height:1.6}
 .error-box{background:rgba(244,67,54,.1);border:1px solid rgba(244,67,54,.3);border-radius:12px;padding:12px 16px;font-size:.82rem;color:#f99;text-align:center;display:none}
+.check-circle{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--tp),var(--ts));display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:900;color:#fff;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both;box-shadow:0 0 40px var(--tg)}
 </style>
 </head>
 <body>
@@ -64,16 +65,17 @@ h1 span{background:linear-gradient(135deg,var(--ta),#fff);-webkit-background-cli
     <button class="btn btn-team" id="uploadBtn" disabled>Upload &amp; Get Code</button>
   </div>
 
-  <!-- SUCCESS VIEW -->
-  <div class="view" id="v-success">
+  <!-- SUCCESS VIEW (screen 2) — confirmation + code on one screen -->
+  <div class="view" id="v-confirm">
     <div class="event-label">SAP Discovery Showroom · CEX Holiday 2024</div>
     <img class="rob-img cele" id="rob-cele-img" alt="Rob celebrating" />
-    <h1>Selfie <span>uploaded!</span></h1>
-    <p class="sub">Your code fragment is below — write it down and bring it to room <strong>G3.04</strong>!</p>
+    <div class="check-circle">✓</div>
+    <h1>Selfie <span>Uploaded!</span></h1>
+    <p class="sub">Your photo was saved successfully. Here is your code fragment — write it down!</p>
     <div class="code-card">
       <div class="code-label">Code Fragment</div>
       <div class="code-val" id="code-val">?</div>
-      <div class="code-note">Enter this code into the <strong>Joule Work Desktop skill</strong> to help Rob recharge his battery.</div>
+      <div class="code-note">Bring this to room <strong>G3.04</strong> and enter it into the <strong>Joule Work Desktop skill</strong> to help Rob recharge.</div>
     </div>
   </div>
 
@@ -151,7 +153,7 @@ uploadBtn.addEventListener('click', async function(){
     });
     if(!resp.ok) throw new Error('Server error '+resp.status);
     document.getElementById('v-upload').classList.remove('on');
-    document.getElementById('v-success').classList.add('on');
+    document.getElementById('v-confirm').classList.add('on');
   } catch(e){
     uploadBtn.disabled = false;
     uploadBtn.textContent = 'Upload & Get Code';
