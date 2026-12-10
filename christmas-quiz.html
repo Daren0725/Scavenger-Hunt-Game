@@ -449,6 +449,7 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
       <div class="b-counter-label">correct answers needed</div>
     </div>
     <div class="b-timer" id="b-timer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" class="ei" style="width:1em;height:1em;vertical-align:middle;display:inline-block"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 3"/><path d="M9 2h6M12 2v3"/></svg> 10:00</div>
+    <button onclick="restartQuiz()" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;color:white;font-size:.75rem;padding:5px 12px;cursor:pointer;font-weight:600">↩ Restart</button>
   </div>
   <div class="progress-track"><div class="progress-fill" id="b-progress" style="width:0%"></div></div>
   <div class="b-hint">Pick a station · answer correctly · unlock your code fragment</div>
@@ -578,15 +579,20 @@ let G = {
   timerStarted: false,
 };
 
-function _save(){
-  try{ localStorage.setItem('cxq',JSON.stringify({t:G.team,c:G.correct,d:[...G.done],s:G.secsLeft})); }catch(e){}
-}
-function _load(){
-  try{
-    const r=JSON.parse(localStorage.getItem('cxq')||'null');
-    if(r&&r.t&&TEAMS[r.t]){ G.team=r.t;G.correct=r.c||0;G.done=new Set(r.d||[]);G.secsLeft=r.s!=null?r.s:GAME_SECS;return true; }
-  }catch(e){}
-  return false;
+try{localStorage.removeItem('cxq');}catch(e){}
+function _save(){}
+function _load(){ return false; }
+function restartQuiz(){
+  try{localStorage.removeItem('cxq');}catch(e){}
+  clearInterval(G.timerInt);
+  G.team=null;G.correct=0;G.done=new Set();G.catIdx=null;
+  G.timerInt=null;G.secsLeft=GAME_SECS;G.timerStarted=false;G.usedDiffs={};
+  document.querySelectorAll('.tc').forEach(c=>c.classList.remove('sel'));
+  const sb=document.getElementById('sel-start');
+  if(sb){sb.disabled=true;sb.style.opacity='.5';sb.style.cursor='not-allowed';}
+  const cw=document.getElementById('sel-code-wrap');
+  if(cw){cw.style.display='none';}
+  goTo('s-sel');
 }
 // ══ PARTICLES ════════════════════════════════════════════════════════════════
 function spawnParticles(){
@@ -813,22 +819,12 @@ function bigConfetti(){ for(let i=0;i<5;i++) setTimeout(confetti,i*280); }
     document.getElementById('land-team').textContent=TEAMS[key].name.toUpperCase();
     document.getElementById('b-team-pill').innerHTML=TEAMS[key].emoji+' '+TEAMS[key].name;
   }
-  if(_load() && G.team){
-    if(p && TEAMS[p] && p !== G.team){
-      // Different team in URL → fresh start for that team
-      G.team=p;G.correct=0;G.done=new Set();G.secsLeft=GAME_SECS;G.timerStarted=false;
-    }
-    _applyTeam(G.team);
-    buildBoard();
-    if(G.done.size>0||G.correct>0){ goTo('s-board'); }
-    else { goTo('s-land'); }
-  } else if(p&&TEAMS[p]){
+  if(p&&TEAMS[p]){
     G.team=p; _applyTeam(p);
     buildBoard(); goTo('s-land');
-    _save();
   }
 })();
 </script>
 </body>
 </html>
-<!-- build:2026-12-09 15:50:20 -->
+<!-- build:2026-12-10 10:56:09 -->
